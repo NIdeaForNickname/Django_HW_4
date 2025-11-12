@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Planner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        h2 {
+            margin-top: 30px;
+            color: #333;
+        }
+        ol {
+            padding-left: 25px;
+        }
+        .done {
+            text-decoration: line-through;
+            color: gray;
+        }
+        .row-light {
+            background-color: #f9f9f9;
+        }
+        .row-dark {
+            background-color: #e9e9e9;
+        }
+    </style>
+</head>
+<body>
+    {% if grouped_tasks %}
+        {% for category, tasks in grouped_tasks.items %}
+            <h2>{{ category }}</h2>
+            <ol>
+                {% for task in tasks %}
+                    <li class="{% cycle 'row-light' 'row-dark' %}">
+                        <span class="{% if task.completed %}done{% endif %}">
+                            {{ task.time }} — {{ task.title }}
+                        </span>
+                    </li>
+                {% endfor %}
+            </ol>
+        {% endfor %}
+    {% else %}
+        <p>No tasks</p>
+    {% endif %}
+</body>
+</html>
